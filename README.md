@@ -72,170 +72,132 @@ For hardware implementation, Android sends control commands to Raspberry Pi thro
 13. Repeat the process for other appliances.
 14. Stop.
 
-## XML CODE
+## PROGRAM
 
+### activity_main.xml
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-android:orientation="vertical"
-android:gravity="center"
-android:padding="20dp"
-android:layout_width="match_parent"
-android:layout_height="match_parent">
-
-<TextView
-    android:text="SMART HOME CONTROL"
-    android:textSize="24sp"
-    android:textStyle="bold"
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
     android:gravity="center"
-    android:layout_width="match_parent"
-    android:layout_height="wrap_content"/>
+    android:padding="20dp">
 
-<TextView
-    android:text="Control Your Home Appliances"
-    android:textSize="16sp"
-    android:gravity="center"
-    android:padding="15dp"
-    android:layout_width="match_parent"
-    android:layout_height="wrap_content"/>
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="SMART HOME CONTROL"
+        android:textSize="24sp"
+        android:textStyle="bold"
+        android:gravity="center"
+        android:padding="20dp"/>
 
-<TextView
-    android:text="LIGHT"
-    android:textSize="20sp"
-    android:textStyle="bold"
-    android:layout_width="wrap_content"
-    android:layout_height="wrap_content"/>
+    <Button
+        android:id="@+id/btnLight"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="LIGHT ON"/>
 
-<Button
-    android:id="@+id/btnLight"
-    android:text="LIGHT ON"
-    android:layout_width="match_parent"
-    android:layout_height="wrap_content"/>
+    <TextView
+        android:id="@+id/tvLight"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Light Status: OFF"
+        android:textSize="18sp"
+        android:padding="15dp"/>
 
-<TextView
-    android:id="@+id/tvLight"
-    android:text="Light Status: OFF"
-    android:textSize="18sp"
-    android:padding="10dp"
-    android:layout_width="wrap_content"
-    android:layout_height="wrap_content"/>
+    <Button
+        android:id="@+id/btnFan"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="FAN ON"/>
 
-<View
-    android:layout_width="match_parent"
-    android:layout_height="2dp"
-    android:background="#999999"/>
+    <TextView
+        android:id="@+id/tvFan"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Fan Status: OFF"
+        android:textSize="18sp"
+        android:padding="15dp"/>
 
-<TextView
-    android:text="FAN"
-    android:textSize="20sp"
-    android:textStyle="bold"
-    android:layout_width="wrap_content"
-    android:layout_height="wrap_content"/>
+    <Button
+        android:id="@+id/btnMotor"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="MOTOR ON"/>
 
-<Button
-    android:id="@+id/btnFan"
-    android:text="FAN ON"
-    android:layout_width="match_parent"
-    android:layout_height="wrap_content"/>
-
-<TextView
-    android:id="@+id/tvFan"
-    android:text="Fan Status: OFF"
-    android:textSize="18sp"
-    android:padding="10dp"
-    android:layout_width="wrap_content"
-    android:layout_height="wrap_content"/>
-
-<View
-    android:layout_width="match_parent"
-    android:layout_height="2dp"
-    android:background="#999999"/>
-
-<TextView
-    android:text="MOTOR"
-    android:textSize="20sp"
-    android:textStyle="bold"
-    android:layout_width="wrap_content"
-    android:layout_height="wrap_content"/>
-
-<Button
-    android:id="@+id/btnMotor"
-    android:text="MOTOR ON"
-    android:layout_width="match_parent"
-    android:layout_height="wrap_content"/>
-
-<TextView
-    android:id="@+id/tvMotor"
-    android:text="Motor Status: OFF"
-    android:textSize="18sp"
-    android:padding="10dp"
-    android:layout_width="wrap_content"
-    android:layout_height="wrap_content"/>
+    <TextView
+        android:id="@+id/tvMotor"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Motor Status: OFF"
+        android:textSize="18sp"
+        android:padding="15dp"/>
 
 </LinearLayout>
 
-## JAVA PROGRAM
- package com.example.smarthomecontrol;
+### MainActivity.java
+
+ package com.example.oopsexp5;
 
 import android.app.Activity;
- import android.os.Bundle;
+import android.os.Bundle;
 import android.widget.*;
 
 public class MainActivity extends Activity {
 
-Button btnLight, btnFan, btnMotor;
+    Button btnLight, btnFan, btnMotor;
+    TextView tvLight, tvFan, tvMotor;
 
-TextView tvLight, tvFan, tvMotor;
+    boolean light = false;
+    boolean fan = false;
+    boolean motor = false;
 
-boolean light = false;
-boolean fan = false;
-boolean motor = false;
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_main);
 
-@Override
-protected void onCreate(Bundle savedInstanceState) {
-    super.onCreate(savedInstanceState);
-    setContentView(R.layout.activity_main);
+        btnLight = findViewById(R.id.btnLight);
+        btnFan = findViewById(R.id.btnFan);
+        btnMotor = findViewById(R.id.btnMotor);
 
-    btnLight = findViewById(R.id.btnLight);
-    btnFan = findViewById(R.id.btnFan);
-    btnMotor = findViewById(R.id.btnMotor);
+        tvLight = findViewById(R.id.tvLight);
+        tvFan = findViewById(R.id.tvFan);
+        tvMotor = findViewById(R.id.tvMotor);
 
-    tvLight = findViewById(R.id.tvLight);
-    tvFan = findViewById(R.id.tvFan);
-    tvMotor = findViewById(R.id.tvMotor);
+        btnLight.setOnClickListener(v -> {
+            light = !light;
 
-    btnLight.setOnClickListener(v -> {
-        light = !light;
+            tvLight.setText("Light Status: " +
+                    (light ? "ON" : "OFF"));
 
-        tvLight.setText("Light Status: " +
-                (light ? "ON" : "OFF"));
+            btnLight.setText(light ?
+                    "LIGHT OFF" : "LIGHT ON");
+        });
 
-        btnLight.setText(light ?
-                "LIGHT OFF" : "LIGHT ON");
-    });
+        btnFan.setOnClickListener(v -> {
+            fan = !fan;
 
-    btnFan.setOnClickListener(v -> {
-        fan = !fan;
+            tvFan.setText("Fan Status: " +
+                    (fan ? "ON" : "OFF"));
 
-        tvFan.setText("Fan Status: " +
-                (fan ? "ON" : "OFF"));
+            btnFan.setText(fan ?
+                    "FAN OFF" : "FAN ON");
+        });
 
-        btnFan.setText(fan ?
-                "FAN OFF" : "FAN ON");
-    });
+        btnMotor.setOnClickListener(v -> {
+            motor = !motor;
 
-    btnMotor.setOnClickListener(v -> {
-        motor = !motor;
+            tvMotor.setText("Motor Status: " +
+                    (motor ? "ON" : "OFF"));
 
-        tvMotor.setText("Motor Status: " +
-                (motor ? "ON" : "OFF"));
-
-        btnMotor.setText(motor ?
-                "MOTOR OFF" : "MOTOR ON");
-    });
+            btnMotor.setText(motor ?
+                    "MOTOR OFF" : "MOTOR ON");
+        });
+    }
 }
-}
-    
-
 ## 6. EXPECTED OUTPUT
 
 **SMART HOME APPLIANCE MONITORING AND CONTROL SYSTEM**
