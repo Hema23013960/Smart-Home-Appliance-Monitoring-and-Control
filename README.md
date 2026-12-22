@@ -71,8 +71,10 @@ For hardware implementation, Android sends control commands to Raspberry Pi thro
 12. Activate or deactivate the corresponding relay circuit.
 13. Repeat the process for other appliances.
 14. Stop.
-    ## XML CODE
-     <?xml version="1.0" encoding="utf-8"?>
+
+## XML CODE
+
+<?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
 android:orientation="vertical"
 android:gravity="center"
